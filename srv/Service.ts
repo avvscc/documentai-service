@@ -19,10 +19,10 @@ export = (service: Service) => {
         const base64Document: string = req.data.data;
 
         const options: ExtractionOptions = {
-            schemaName: EXTRACTION_OPTION_SCHEMA_NAME,
+            schemaName: req.data.schemaName || EXTRACTION_OPTION_SCHEMA_NAME,
             clientId: EXTRACTION_OPTION_CLIENT_ID,
-            schemaVersion: EXTRACTION_OPTION_SCHEMA_VERSION,
-            documentType: EXTRACTION_OPTION_DOCUMENT_TYPE,
+            schemaVersion: req.data.schemaVersion || EXTRACTION_OPTION_SCHEMA_VERSION,
+            documentType: req.data.documentType || EXTRACTION_OPTION_DOCUMENT_TYPE,
         };
 
         const jobId = await documentAiService.createJobFromBase64(base64Document, options);
